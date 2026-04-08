@@ -1,14 +1,21 @@
 services:
   matcha-ai-backend:
-    container_name: matcha-ai
     image: ollama/ollama:latest
     ports:
       - "${OLLAMA_PORT:-11434}:11434"
     restart: always
     volumes:
       - ollama_storage:/root/.ollama
+      - ./models:/models 
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
     entrypoint: /bin/sh
-    command: -c "ollama serve & sleep 5 && ollama pull ${OLLAMA_MODEL:-glm-4.7-flash} && wait"
+    command: -c "ollama serve & sleep 5 && ollama create ${OLLAMA_MODEL:-glm-4.7-flash} -f /models/Modelfile && wait"
 
 volumes:
   ollama_storage:

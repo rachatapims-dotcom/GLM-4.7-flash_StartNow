@@ -1,2 +1,4 @@
 .env
-.env
+# Ignore heavy AI model files
+models/
+*.gguf
